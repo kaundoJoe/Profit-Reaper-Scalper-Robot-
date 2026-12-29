@@ -1,0 +1,7 @@
+Flask==3.0.3
+tickerall>=0.19.2
+google-genai>=1.0.0
+pillow>=10.0.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+gunicorn>=22.0.0

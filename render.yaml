@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: profit-reaper-robot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: kaundojoe@gmail.com
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: TICKERALL_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: LIVE_TRADING
+        value: "false"
+      - key: DEFAULT_RISK_PCT
+        value: "0.5"
+      - key: MAX_LOT
+        value: "1.0"
+      - key: ECOCASH_NUMBER
+        value: "0786351730"
