@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">HOSTED MT5 AUTOMATION</p>
+    <h1>Trade structure.<br><span>Not noise.</span></h1>
+    <p class="lead">A mobile-first MT5 control panel with live broker candles, SMC confluence signals, Gemini chart scanning, news impact, and guarded auto-execution.</p>
+    <a class="btn" href="/register">Start testing</a>
+  </div>
+  <div class="price-card">
+    <p class="eyebrow">PLANS</p>
+    <h2>Simple pricing</h2>
+    <p class="muted">Paid manually to EcoCash {{ ecocash }} while testing.</p>
+  </div>
+</section>
+
+<section id="pricing" class="grid">
+  {% for id, p in plans.items() %}
+  <div class="card plan">
+    <h3>{{ p.name }}</h3>
+    <div class="price">${{ p.price }}</div>
+    <p class="muted">{{ "One payment, long access" if id == "unlimited" else "Access for " ~ p.days ~ " days" }}</p>
+    <form method="post" action="/pay">
+      <input type="hidden" name="plan" value="{{ id }}">
+      <button class="btn full" type="submit">Choose {{ p.name }}</button>
+    </form>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="card">
+  <h2>How payment works</h2>
+  <ol class="steps">
+    <li>Choose a plan and get a unique reference.</li>
+    <li>Pay the amount to EcoCash <strong>{{ ecocash }}</strong>.</li>
+    <li>The admin verifies the payment and generates a one-time activation key.</li>
+    <li>Activate the key inside the dashboard. Each key works once.</li>
+  </ol>
+  <p class="warn">For production, connect the EcoCash Merchant API so payments verify automatically. Screenshot-only approval is easy to fake.</p>
+</section>
+{% endblock %}

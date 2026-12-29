@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">ECONOMIC CALENDAR</p>
+    <h1>News impact</h1>
+    <p class="muted">High-impact events can invalidate technical setups. The bot should pause around them.</p>
+  </div>
+  <button class="btn" onclick="loadNews()">Refresh news</button>
+</section>
+<section id="newsList" class="card"><p class="muted">Loading...</p></section>
+{% endblock %}

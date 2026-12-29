@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">ADMIN</p>
+    <h1>Payments and keys</h1>
+    <p class="muted">Approve verified EcoCash payments. Each approval creates a single-use key.</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Pending payments</h2>
+  <table>
+    <tr><th>Email</th><th>Plan</th><th>Amount</th><th>Reference</th><th>Status</th><th></th></tr>
+    {% for p in payments %}
+    <tr>
+      <td>{{ p['email'] }}</td><td>{{ p['plan'] }}</td><td>${{ p['amount'] }}</td>
+      <td>{{ p['reference'] }}</td><td>{{ p['status'] }}</td>
+      <td>{% if p['status'] == 'pending' %}
+        <form method="post" action="/admin/approve/{{ p['id'] }}"><button class="btn small">Approve and create key</button></form>
+      {% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+
+<section class="card">
+  <h2>Licenses</h2>
+  <table>
+    <tr><th>Key</th><th>Email</th><th>Plan</th><th>Expires</th><th>Used</th></tr>
+    {% for l in licenses %}
+    <tr><td>{{ l['key'] }}</td><td>{{ l['email'] }}</td><td>{{ l['plan'] }}</td><td>{{ l['expires_at'] }}</td><td>{{ l['used'] }}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+
+<section class="card">
+  <h2>Security log</h2>
+  <table>
+    <tr><th>Time</th><th>Email</th><th>IP</th><th>Event</th><th>Details</th></tr>
+    {% for l in logs %}
+    <tr><td>{{ l['created_at'] }}</td><td>{{ l['email'] }}</td><td>{{ l['ip'] }}</td><td>{{ l['event'] }}</td><td>{{ l['details'] }}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

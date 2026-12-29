@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">GEMINI VISION</p>
+    <h1>AI chart scanner</h1>
+    <p class="muted">Upload a chart screenshot or document. The scanner reads only what is visible and returns a structured trade idea.</p>
+  </div>
+</section>
+
+<section class="card">
+  <form id="scanForm" onsubmit="scanChart(event)">
+    <label>Chart image or document
+      <input type="file" name="image" accept="image/*,.pdf" required>
+    </label>
+    <button class="btn" type="submit">Scan chart</button>
+  </form>
+  <p id="scanStatus" class="muted"></p>
+</section>
+
+<section id="scanResult" class="card hidden"></section>
+{% endblock %}

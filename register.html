@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth card">
+  <h1>Create account</h1>
+  <p class="muted">Use a real email so your activation key can be delivered.</p>
+  <form method="post">
+    <label>Email <input type="email" name="email" required autocomplete="email"></label>
+    <label>Password <input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
+    <button class="btn full" type="submit">Register</button>
+  </form>
+  <p class="muted">Already registered? <a href="/login">Login</a></p>
+</section>
+{% endblock %}

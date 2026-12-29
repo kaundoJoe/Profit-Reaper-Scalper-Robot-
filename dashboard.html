@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">MARKET OVERVIEW</p>
+    <h1>Live setups</h1>
+    <p class="muted">Real broker candles through TickerAll. Real timestamps, not simulated dates.</p>
+  </div>
+  <div class="status-pill" id="botPill">Bot stopped</div>
+</section>
+
+{% if not access %}
+<div class="flash error">Your license is not active. Choose a plan on the pricing page, pay, and activate your key below.</div>
+{% endif %}
+
+<section class="card">
+  <h2>1. Connect broker</h2>
+  <p class="muted">Use a TickerAll demo account first. Credentials are sent to TickerAll to open the session and are not stored in this app.</p>
+  <div class="form-grid">
+    <label>Broker
+      <select id="broker"><option value="mt5">MT5</option><option value="mt4">MT4</option></select>
+    </label>
+    <label>Server <input id="server" placeholder="Exness-MT5Trial14"></label>
+    <label>Account number <input id="account" inputmode="numeric" placeholder="12345678"></label>
+    <label>Password <input id="password" type="password" placeholder="Broker password"></label>
+  </div>
+  <button class="btn" onclick="connectBroker()">Connect through TickerAll</button>
+  <span id="connectMsg" class="muted"></span>
+</section>
+
+<section class="card">
+  <h2>2. Symbols and timeframe</h2>
+  <div class="form-grid">
+    <label>Timeframe
+      <select id="timeframe">
+        <option>M1</option><option>M5</option><option>M15</option><option>M30</option>
+        <option selected>H1</option><option>H4</option><option>D1</option><option>W1</option><option>MN1</option>
+      </select>
+    </label>
+    <label>Risk per trade (%)
+      <input id="risk" type="number" value="0.5" min="0.1" max="2" step="0.1">
+    </label>
+    <label>Symbols (comma separated)
+      <input id="symbols" value="XAUUSD,EURUSD,GBPUSD,USDJPY">
+    </label>
+  </div>
+  <button class="btn secondary" onclick="scanMarket()">Scan market</button>
+  <button class="btn" onclick="startBot()">Start bot</button>
+  <button class="btn danger" onclick="stopBot()">Stop bot</button>
+  <label class="check"><input type="checkbox" id="autoTrade"> Allow automatic demo orders when LIVE_TRADING=true</label>
+</section>
+
+<section>
+  <h2>Symbols ready for entry</h2>
+  <div id="signals" class="signal-grid"><p class="muted">Connect a broker and scan.</p></div>
+</section>
+
+<section class="card">
+  <h2>Activate license</h2>
+  <form method="post" action="/activate" class="inline-form">
+    <input name="key" placeholder="PRR-XXXXXXXX" required>
+    <button class="btn" type="submit">Activate</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Bot log</h2>
+  <pre id="botLog" class="log">No activity yet.</pre>
+</section>
+{% endblock %}

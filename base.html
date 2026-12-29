@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#062d22">
+<title>{% block title %}Profit Reaper Robot{% endblock %}</title>
+<link rel="manifest" href="/static/manifest.json">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">PROFIT <span>REAPER</span></a>
+  <nav>
+    {% if user %}
+      <a href="/dashboard">Dashboard</a>
+      <a href="/scanner">AI Scanner</a>
+      <a href="/news">News</a>
+      {% if user['is_admin'] %}<a href="/admin">Admin</a>{% endif %}
+      <a href="/logout">Logout</a>
+    {% else %}
+      <a href="/#pricing">Pricing</a>
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+    {% endif %}
+  </nav>
+</header>
+
+<main>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for cat, msg in messages %}
+    <div class="flash {{ cat }}">{{ msg }}</div>
+  {% endfor %}
+{% endwith %}
+{% block content %}{% endblock %}
+</main>
+
+<footer>
+  <p>{{ disclaimer }}</p>
+  <p>Profit Reaper Robot &middot; Live data through TickerAll &middot; AI through Gemini</p>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
